@@ -1,0 +1,9 @@
+{
+  "name": "secure-auth-threat-monitoring",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local educational authentication and security monitoring application",
+  "scripts": {"start": "node --env-file=.env server.js", "check": "node --check server.js && node --check public/app.js"},
+  "engines": {"node": ">=22.13.0"},
+  "dependencies": {"express": "^5.1.0", "express-session": "^1.18.1", "express-rate-limit": "^7.5.0", "helmet": "^8.1.0"}
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureAuth | Security Monitoring</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><strong>SECURE<span>AUTH</span></strong><small>Authentication &amp; monitoring</small></header>
+  <main>
+    <section id="auth" class="panel auth-panel">
+      <p class="eyebrow">SECURITY LAB / 01</p><h1>Secure sign in</h1>
+      <p>Use a local demo account. Do not reuse real passwords.</p>
+      <form id="auth-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+        <div class="actions"><button type="submit">Sign in</button><button id="register" class="secondary" type="button">Register</button></div>
+      </form>
+    </section>
+    <section id="account" class="panel" hidden>
+      <div class="section-head"><div><p class="eyebrow">SESSION ACTIVE</p><h1 id="welcome"></h1></div><button id="logout" class="secondary">Sign out</button></div>
+      <p id="account-note"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="section-head"><h2>Security overview</h2><button id="refresh" class="secondary">Refresh</button></div>
+      <div class="metrics">
+        <div class="panel">Successful logins <strong id="success">0</strong></div>
+        <div class="panel">Failed logins <strong id="failed">0</strong></div>
+        <div class="panel">Active alerts <strong id="alert-count">0</strong></div>
+      </div>
+      <div class="panel"><h2>Suspicious activity</h2><p>Review accounts with at least five failed login events in the last ten minutes.</p><ul id="alerts"></ul></div>
+      <div class="panel"><h2>Recent events</h2><div class="table-wrap"><table><thead><tr><th>Time</th><th>Username</th><th>Event</th></tr></thead><tbody id="logs"></tbody></table></div></div>
+    </section>
+    <p id="message" role="status" aria-live="polite"></p>
+  </main>
+  <footer>Local educational security project · Not a production identity system</footer>
+</body>
+</html>
